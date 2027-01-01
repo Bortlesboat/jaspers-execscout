@@ -1,0 +1,30 @@
+{
+  "name": "execscout",
+  "version": "0.1.0",
+  "description": "Compare say-on-pay support with the election of each compensation committee chair at the same S&P 500 company meeting.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "jaspers": {
+    "sdk": "0.8.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "format:check": "prettier --check plugin.tsx Oversight.tsx votes.ts styles.css test/*.test.ts",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@jaspers-ai/sdk": "0.8.0",
+    "@types/node": "24.13.4",
+    "@types/react": "19.3.0",
+    "fflate": "0.8.2",
+    "prettier": "3.9.8",
+    "react": "19.3.0",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}

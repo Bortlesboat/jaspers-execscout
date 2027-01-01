@@ -1,0 +1,365 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--jaspers-background);
+  color: var(--jaspers-foreground);
+}
+.oversight {
+  height: 100%;
+  container-type: inline-size;
+  overflow: auto;
+  scroll-padding-top: 38px;
+  --fg: var(--jaspers-foreground);
+  --bg: var(--jaspers-background);
+  --quiet: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  --line: var(--jaspers-border);
+  --ink: #12649b;
+  --other: #9a490a;
+  --selected: color-mix(in srgb, var(--ink) 7%, var(--bg));
+  --font: var(--jaspers-font-sans);
+  --mono: var(--jaspers-font-mono);
+  font: 13px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--fg);
+}
+@media (prefers-color-scheme: dark) {
+  .oversight {
+    --ink: #81c7ff;
+    --other: #ffb36b;
+  }
+}
+.oversight :is(button, input, select) {
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  font: inherit;
+  border-radius: 0;
+  min-height: 30px;
+  min-width: 0;
+}
+.oversight :is(button, select) {
+  cursor: pointer;
+}
+.oversight button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.oversight button:not(:disabled):hover {
+  background: var(--jaspers-muted);
+}
+.oversight :is(button, input, select):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.oversight ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toolbar,
+.coverage,
+.dates,
+.links,
+.notice,
+nav,
+footer {
+  display: flex;
+  gap: 6px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+}
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+.toolbar .refresh {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+}
+.coverage,
+.dates,
+footer {
+  justify-content: space-between;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.coverage {
+  padding-top: 2px;
+}
+.coverage span:first-child {
+  color: var(--fg);
+  font-weight: 550;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(115px, 1.1fr) minmax(95px, 1fr) minmax(105px, 1.3fr) 76px 88px 82px;
+  gap: 12px;
+  align-items: center;
+}
+.header {
+  background: var(--jaspers-muted);
+  color: var(--quiet);
+  padding: 7px 12px;
+  font-size: 12px;
+  border-block: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.oversight .row {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.oversight .row[aria-expanded='true'] {
+  background: var(--selected);
+  box-shadow: inset 3px 0 var(--ink);
+}
+.symbol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 13px/1.4 var(--mono);
+  letter-spacing: 0.01em;
+}
+.symbol span {
+  font-weight: 400;
+  color: var(--quiet);
+  width: 10px;
+}
+.company,
+.who {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.name {
+  display: block;
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--quiet);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.num {
+  white-space: nowrap;
+  text-align: right;
+}
+.row .num {
+  font: 13px var(--mono);
+}
+.row .gap {
+  font-weight: 650;
+}
+.row b {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.row .num .point {
+  display: none;
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.plot {
+  position: relative;
+  margin: 0 5px;
+  height: 2px;
+  background: var(--line);
+}
+.span {
+  position: absolute;
+  height: 2px;
+  background: var(--quiet);
+}
+.point {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 5px 2px 0;
+}
+.plot .point {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+.pay {
+  background: var(--other);
+}
+.chair {
+  border-radius: 50%;
+  background: var(--ink);
+  outline: 1px solid var(--bg);
+}
+.evidence {
+  padding: 10px 14px;
+  background: var(--selected);
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 3px 0 var(--ink);
+}
+.dates,
+.links {
+  padding: 0;
+}
+.evidence table {
+  width: 100%;
+  max-width: 540px;
+  border-collapse: collapse;
+  text-align: right;
+  margin: 9px 0;
+  font: 12px/1.6 var(--mono);
+}
+.evidence th {
+  font: 500 12px var(--font);
+  color: var(--quiet);
+}
+.evidence tr th:first-child {
+  text-align: left;
+}
+.evidence tbody tr:last-child {
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+.oversight .link {
+  border: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 1px 0;
+  min-height: 0;
+  background: transparent;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+nav {
+  justify-content: center;
+  font-size: 12px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+.notice {
+  min-height: 70px;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 740px) {
+  .grid {
+    grid-template-columns: minmax(100px, 1fr) minmax(90px, 1fr) 72px 80px 82px;
+    gap: 9px;
+  }
+  .plot,
+  .axis {
+    display: none;
+  }
+  .row .num .point {
+    display: inline-block;
+  }
+}
+@container (max-width: 510px) {
+  .header {
+    display: none;
+  }
+  .toolbar {
+    padding: 8px;
+  }
+  .toolbar select {
+    max-width: 124px;
+    padding: 4px;
+  }
+  .coverage {
+    font-size: 11px;
+    padding: 0 8px 7px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    gap: 4px 8px;
+  }
+  .oversight .row {
+    padding: 10px;
+  }
+  .company {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .name {
+    padding-left: 0;
+  }
+  .row .gap {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 13px;
+  }
+  .who {
+    grid-column: 1/-1;
+    margin-left: 16px;
+  }
+  .row .num:not(.gap) {
+    font-size: 12px;
+    text-align: left;
+  }
+  .row .num:nth-last-child(2) {
+    text-align: right;
+  }
+  .row b {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    font: 12px var(--font);
+    color: var(--quiet);
+  }
+  .dates {
+    gap: 3px;
+  }
+  .evidence {
+    padding: 9px;
+  }
+}
+@container (max-width: 340px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .toolbar input {
+    grid-column: 1/-1;
+  }
+  .toolbar select {
+    max-width: none;
+  }
+  .name {
+    display: none;
+  }
+  .row .num:not(.gap) {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  .evidence table,
+  .evidence th {
+    font-size: 11px;
+  }
+  .evidence td {
+    overflow-wrap: anywhere;
+  }
+}
